@@ -1,0 +1,83 @@
+.form {
+    background-color: #4a4a5a;
+    border-radius: 12px;
+    padding: 2rem;
+    color: white;
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.inputGroup {
+    margin-bottom: 1.5rem;
+}
+
+.inputGroup input, .inputGroup select {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+}
+
+.inputGroup input {
+    color: white;
+}
+
+.inputGroup select {
+    color: #18191C;
+}
+
+.inputGroup input::placeholder, .inputGroup select::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.inputGroup input:focus, .inputGroup select:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Override the Input component's default styles */
+.form :global(.wrapper) {
+    margin-bottom: 1.5rem;
+}
+
+.form :global(.label) {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+/* Style for Select component */
+.form select {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.form select option {
+    background-color: white;
+    color: #18191C;
+}
+
+/* Style for the button group */
+.form :global(.buttons) {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.form :global(.button) {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form :global(.button:hover) {
+    background-color: #dc2626;
+}

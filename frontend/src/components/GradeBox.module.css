@@ -1,0 +1,83 @@
+.gradeBox {
+    background-color: #4A3F3F;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.subject {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.date, .type {
+    display: block;
+}
+
+.gradeInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.grades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.gradeDetail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.grade {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.gradeMetadata {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.weight {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.average {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.addScoreButton {
+    background-color: #4299e1;
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.addScoreButton:hover {
+    background-color: #3182ce;
+}

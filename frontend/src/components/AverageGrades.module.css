@@ -1,0 +1,44 @@
+.averagesContainer {
+    background-color: white;
+    border-radius: 25px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-width: 250px;
+    position: sticky;
+    top: 2rem;
+}
+
+.averagesContainer h3 {
+    margin: 0 0 1rem 0;
+    color: #18191C;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.averagesList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.averageItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: #FFB6B6;
+    border-radius: 15px;
+    margin-bottom: 0.5rem;
+}
+
+.subject {
+    color: #18191C;
+    font-weight: 500;
+}
+
+.average {
+    color: #4A3F3F;
+    font-weight: 600;
+    font-size: 1.1rem;
+}

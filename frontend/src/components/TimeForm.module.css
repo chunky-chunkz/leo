@@ -1,0 +1,228 @@
+.timeForm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #5c6070; /* Dunkelgrauer Hintergrund */
+    border-radius: 25px;
+    color: white;
+}
+
+.form {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.formTitle {
+    color: #18191C;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.2em;
+}
+
+.dateGroup {
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+.dateGroup input {
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+.timeGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.timeColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.timeColumn h3 {
+    color: #18191C;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.absenceSwitch {
+    margin: 15px 0;
+}
+
+/* Absenz-Checkbox-Styling */
+.absenceCheckbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.absenceLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.absenceLabel:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.checkboxCustom {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.absenceCheckbox:checked + .checkboxCustom {
+  background-color: #4CAF50;
+}
+
+.checkboxCustom:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 9px;
+  top: 5px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.absenceCheckbox:checked + .checkboxCustom:after {
+  display: block;
+}
+
+.formGroup {
+    margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+    color: white; /* Text in weiß für besseren Kontrast */
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.formGroup select {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 1.1rem;
+    color: #18191C;
+}
+
+.formGroup select option {
+    background-color: white;
+    color: #18191C;
+}
+
+.formGroup select:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 0.9rem;
+}
+
+.select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.error {
+    color: #FF0000;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.errorText {
+  color: #fecaca;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.buttonWrapper {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 0.9rem;
+  min-height: 80px;
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.timeInputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: white;
+  font-weight: 500;
+}

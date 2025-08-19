@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  red-backend:
+    build: ./backend
+    container_name: leo-red-backend
+    restart: always
+    depends_on:
+      red-db:
+        condition: service_healthy
+    env_file:
+      - ./env/backend.env
+    ports:
+      - "8080:8080"
+    networks:
+      - leo-red-network
+
+  red-frontend:
+    build: ./frontend
+    container_name: leo-red-frontend
+    ports:
+      - "80:80"
+    stdin_open: true
+    tty: true
+    depends_on:
+        - red-backend
+    networks:
+      - leo-red-network
+
+  red-db:
+    build: ./db
+    container_name: leo-red-db
+    env_file:
+      - ./env/mysql.env
+    ports:
+      - "3306:3306"
+    volumes:
+      - leo-red-db-data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - leo-red-network
+volumes:
+  leo-red-db-data:
+networks:
+  leo-red-network:
+    name: leo-red-network
+    driver: bridge

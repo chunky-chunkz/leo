@@ -1,0 +1,802 @@
+.dashboard {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title {
+    color: #18191C;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+.infoCard {
+    background-color: #BABABA;
+    border-radius: 25px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+}
+
+.infoCard h3 {
+    color: #18191C;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.timeDisplay {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #FF0000;
+    text-align: center;
+    margin: auto 0;
+}
+
+.gradeDisplay {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #00FF00;
+    text-align: center;
+    margin: auto 0;
+}
+
+.feedbackSection {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Subject-specific grades section */
+.subjectGradesSection {
+    margin-top: 3rem;
+    background-color: #BABABA;
+    border-radius: 25px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Feedback section - styled similar to subjectGradesSection */
+.feedbackSection {
+    margin-top: 3rem;
+    background-color: #BABABA;
+    border-radius: 25px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3rem;
+}
+
+.feedbackContent {
+    padding: 1.5rem;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.noFeedback {
+    color: #18191C;
+    font-style: italic;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.cardTitle {
+    color: #18191C;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.adminPanel {
+    display: flex;
+    gap: 2rem;
+    margin: 0 auto;
+}
+
+.adminCard {
+    background-color: #BABABA;
+    border-radius: 25px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}
+
+.adminCard h3, 
+.adminCard .cardTitle {
+    color: #000000;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Admin Card Dropdown Styles */
+.adminCard select,
+.adminCard option,
+.adminCard select::placeholder,
+.adminCard select:disabled {
+    color: #000000;
+    font-weight: 500;
+}
+
+.adminCard label,
+.adminCard p,
+.adminCard span {
+    color: #000000;
+}
+
+/* Hauptbereich für die Benutzerübersicht */
+.adminPanel > .adminCard {
+    flex: 1;
+    min-width: 0; /* Wichtig für Flexbox, damit die Karte nicht über den Container hinauswächst */
+}
+
+/* Sidebar für Admin-Aktionen */
+.adminSidebar {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.adminSidebar h3 {
+    color: #000000;
+}
+
+.adminActions {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.adminButton {
+    display: inline-block;
+    background-color: #18191C;
+    color: #FF0000;
+    border: 2px solid #FF0000;
+    border-radius: 25px;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+}
+
+.adminButton:hover {
+    background-color: #2A2B2E;
+    transform: translateY(-2px);
+}
+
+/* Modern Dashboard Styles */
+.modernDashboard {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  background-color: #f5f7fa; /* Changed to a lighter gray background */
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  color: #333;
+  /* Better height handling for flexible content */
+  min-height: fit-content;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: visible; /* Changed from auto to visible */
+}
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.dashboardTitle {
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin: 0;
+  color: #333; /* Changed to dark text for better contrast on light background */
+}
+
+.headerIcons {
+  display: flex;
+  gap: 1rem;
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #5D4B8C;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.iconButton:hover {
+  background-color: #4A3B7A;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  color: white;
+}
+
+.tabNavigation {
+  display: flex;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tabButton {
+  background: none;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.tabButton:hover {
+  color: #5D4B8C;
+}
+
+.activeTab {
+  color: #5D4B8C;
+  font-weight: 600;
+}
+
+.activeTab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #5D4B8C;
+}
+
+.dashboardContent {
+  padding: 0.5rem 0;
+  flex: 1;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: fit-content;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.timeCard {
+  background-color: #5c6070;
+  border-radius: 15px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.cardLabel {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  text-align: center;
+}
+
+.timeValue {
+  font-size: 3rem; /* Slightly smaller font */
+  margin-bottom: 0.5rem;
+}
+
+.targetTime {
+  font-size: 2rem;
+}
+
+.gradeCard {
+  background-color: #5c6070;
+  border-radius: 15px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.gradeNavigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  height: 100px;
+}
+
+.gradeNavButton {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: white;
+  padding: 0.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gradeNavButton:disabled {
+  color: #999;
+  cursor: default;
+}
+
+.gradeDisplay {
+  text-align: center;
+  flex-grow: 1;
+}
+
+.gradeSubject {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.gradeValue {
+  font-size: 3rem;
+}
+
+.feedbackCard {
+  background-color: #5c6070;
+  border-radius: 15px;
+  padding: 1rem;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  height: 100%;
+}
+
+.cardTitle {
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.feedbackContent {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.noFeedback {
+  color: #ddd;
+  font-style: italic;
+  text-align: center;
+}
+
+.calendarCard {
+  background-color: #5c6070;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 150px; /* Reduced min-height */
+}
+
+.calendarPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 2rem;
+}
+
+.calendarIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.calendarText {
+  font-size: 1.2rem;
+  color: white;
+}
+
+.calendarPopup {
+  background-color: #f5f5f5;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.calendarTitle {
+  font-size: 1rem;
+  color: #333;
+}
+
+.calendarEditButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.calendarDate {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.calendarNavigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.monthYearDisplay {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.calendarControls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.calendarNavButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  color: #333;
+}
+
+.calendarGrid {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.weekdayLabels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.5rem;
+}
+
+.weekdayLabel {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #666;
+  padding: 0.3rem;
+}
+
+.calendarDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  flex-grow: 1;
+}
+
+.calendarDay {
+  background: none;
+  border: none;
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendarDay:not(.disabled):hover {
+  background-color: #e0e0e0;
+}
+
+.today {
+  background-color: #e0e0e0;
+  font-weight: bold;
+}
+
+.selected {
+  background-color: #5D4B8C;
+  color: white;
+}
+
+.disabled {
+  color: transparent;
+  cursor: default;
+}
+
+.calendarActions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.calendarActionButton {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: #5D4B8C;
+  font-weight: 500;
+}
+
+/* Team Statistics Styles */
+.teamStatsContainer {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.statsSummary {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.summaryCard {
+  background-color: #18191C;
+  border-radius: 15px;
+  padding: 1.5rem;
+  color: white;
+  width: 100%;
+}
+
+.summaryCard h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  color: #FF0000;
+  text-align: center;
+}
+
+.summaryItem {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.summaryItem strong {
+  font-weight: 600;
+  color: #FF0000;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 1.5rem;
+}
+
+.statsCard {
+  background-color: #5c6070;
+  border-radius: 15px;
+  padding: 1.5rem;
+  color: white;
+}
+
+.statsCard h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  text-align: center;
+  color: #000000;
+}
+
+.gradesChart {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gradeBar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gradeBarLabel {
+  width: 120px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.gradeBarContainer {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.2);
+  height: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gradeBarFill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+
+.gradeBarValue {
+  width: 40px;
+  font-weight: 600;
+}
+
+.timeAbsenceStats {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.timeStatsSection, .absenceStatsSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.statCircle {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.circularChart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.circleBg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 2.8;
+}
+
+.circleProgress {
+  fill: none;
+  stroke: #4caf50;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.circleProgressRed {
+  stroke: #f44336;
+}
+
+.circleText {
+  fill: white;
+  font-size: 0.6em;
+  text-anchor: middle;
+  font-weight: bold;
+}
+
+.statLabel {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.timeDetails, .absenceDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timeDetail, .absenceDetail {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.loadingIndicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.errorMessage {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.emptyState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  font-size: 1.2rem;
+  color: #666;
+  text-align: center;
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .feedbackCard {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  
+  .timeValue, .gradeValue {
+    font-size: 2.5rem;
+  }
+}

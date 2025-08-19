@@ -1,0 +1,220 @@
+.container {
+    width: 100%;
+    padding: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    width: 100%;
+}
+
+.header h2 {
+    color: #0369a1;
+    font-size: 2rem;
+    margin: 0;
+}
+
+.backLink {
+    background-color: #3b82f6;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.backLink:hover {
+    background-color: #2563eb;
+}
+
+.monthList {
+    display: grid;
+    width: 100%;
+    gap: 1.5rem;
+}
+
+.monthCard {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+/* Bar Chart Styles */
+.barChart {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: white;
+    border-radius: 0.5rem;
+    position: relative;
+    height: 250px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+}
+
+.targetLine {
+    position: absolute;
+    width: 100%;
+    border-top: 2px dashed #94a3b8;
+    left: 0;
+    bottom: 68.33333%;  /* Exakt 8h 12min (492min) von 12h (720min) = 68.33333% */
+    pointer-events: none;
+}
+
+.bar {
+    flex: 1;
+    background-color: #3b82f6;
+    min-width: 40px;
+    max-width: 60px;
+    transition: all 0.3s ease;
+    position: relative;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+}
+
+.bar:hover {
+    background-color: #2563eb;
+    transform: scaleX(1.1);
+}
+
+.barLabel {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.barTime {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.tooltip {
+    position: absolute;
+    background: #1e293b;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #1e293b transparent transparent transparent;
+}
+
+.bar:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.stats {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: #f8fafc;
+    border-radius: 0.375rem;
+    border: 1px solid #e2e8f0;
+}
+
+.label {
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.value {
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.empty {
+    text-align: center;
+    padding: 3rem;
+    background-color: #f8fafc;
+    border-radius: 0.375rem;
+    color: #6b7280;
+    border: 1px dashed #e2e8f0;
+}
+
+.error {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    text-align: center;
+    background-color: #fde8e8;
+    border: 1px solid #fc8181;
+    border-radius: 0.375rem;
+}
+
+.error h2 {
+    color: #e53e3e;
+    margin: 0 0 1rem 0;
+}
+
+.error p {
+    color: #c53030;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .monthCard {
+        padding: 1rem;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}

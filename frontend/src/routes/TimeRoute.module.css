@@ -1,0 +1,465 @@
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 1rem 2rem;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-bottom: 2rem;
+}
+
+.header h2 {
+    font-size: 1.75rem;
+    color: #18191C;
+    margin: 0;
+}
+
+.title {
+    color: #18191C;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #18191C; /* Geändert von #FF0000 zu #18191C */
+    font-size: 2rem;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+}
+
+.error {
+    background-color: #fde8e8;
+    color: #e53e3e;
+    padding: 1rem;
+    border-radius: 0.375rem;
+    margin-bottom: 1rem;
+    border: 1px solid #fc8181;
+}
+
+.note {
+    text-align: center;
+    color: #18191C;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    padding: 0 1rem;
+}
+
+/* Statistiken oben - kompakt und auffällig */
+.statsSummary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.statBox {
+    flex: 1;
+    background-color: #18191C; /* Geändert von #5D4B8C zu #18191C */
+    border-radius: 15px;
+    padding: 1rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.statValue {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+    white-space: nowrap;
+}
+
+.statLabel {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Time list styles */
+.timeList {
+    margin-top: 2rem;
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.timeList h3 {
+    color: #1e293b;
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+/* Monthly view styles */
+.monthList {
+    display: grid;
+    width: 100%;
+    gap: 1.5rem;
+    background-color: #FFB6B6;
+    border-radius: 25px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+
+.monthSection {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.monthCard {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+.monthCard h3 {
+    color: #1e293b;
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+}
+
+/* Bar Chart Styles */
+.barChart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 200px; /* Erhöhte Höhe für bessere Sichtbarkeit der Balken */
+    position: relative;
+    padding-bottom: 1.5rem;
+    flex: 1;
+    margin-top: 20px; /* Mehr Platz oben */
+}
+
+.targetLine {
+    position: absolute;
+    width: 100%;
+    border-top: 2px dashed #94a3b8;
+    left: 0;
+    bottom: 68.33333%;
+    pointer-events: none;
+}
+
+/* Bar Column Styles - Legende entfernt */
+.barColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    position: relative;
+    padding: 0 2px;
+    cursor: pointer;
+}
+
+.barColumn[data-weekend="true"] {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+.bar {
+    width: 100%;
+    background-color: #dc2626; /* Rot statt Lila */
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    transition: all 0.2s ease;
+    min-height: 8px;
+}
+
+.bar:not(.empty) {
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.bar.empty {
+    background-color: #e2e8f0;
+    border-radius: 4px;
+}
+
+/* Dunklere Farbe für leere Balken am Wochenende */
+.bar.empty[data-weekend="true"] {
+    background-color: #94a3b8;
+}
+
+.barColumn:hover .bar:not(.empty) {
+    background-color: #b91c1c; /* Dunkleres Rot statt Lila */
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.barColumn:hover .bar.empty {
+    background-color: #cbd5e1;
+}
+
+.barColumn:hover .bar.empty[data-weekend="true"] {
+    background-color: #64748b;
+}
+
+.bar.selected {
+    box-shadow: 0 0 0 2px #dc2626; /* Rot statt Lila */
+}
+
+.bar:not(.empty).selected {
+    background-color: #b91c1c; /* Dunkleres Rot statt Lila */
+}
+
+.bar.empty.selected {
+    background-color: #cbd5e1;
+}
+
+.barLabel {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: #64748b;
+}
+
+.barTime {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.tooltip {
+    position: absolute;
+    background: #1e293b;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #1e293b transparent transparent transparent;
+}
+
+.barColumn:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.stats {
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: #18191C;
+    border-radius: 25px;
+    border: 2px solid #FF0000;
+    color: #FF0000;
+}
+
+.label {
+    color: #FF0000;
+    font-weight: 500;
+}
+
+.value {
+    color: #FF0000;
+    font-weight: 600;
+}
+
+.timeEntry {
+    background-color: #5c6070; /* Changed from #BABABA to #5c6070 to match the formCard style */
+    border-radius: 25px;
+    padding: 40px;
+    width: 800px;
+    max-width: 90%;
+    margin: 2rem auto 0;
+}
+
+.monthTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.monthSelect {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 15px;
+    padding: 0.5rem 1rem;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    width: auto;
+}
+
+.monthSelect option, .monthSelect optgroup {
+    background-color: #5c6070;
+    color: white;
+}
+
+/* Dashboard-Style für TimeRoute */
+.modernDashboard {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  background-color: #f5f7fa; /* Geändert von #BABABA zu #f5f7fa, um mit dem Dashboard-Style übereinzustimmen */
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  color: #333;
+  overflow: visible; /* Geändert von auto zu visible, wie im Dashboard */
+  display: flex;
+  flex-direction: column;
+  min-height: fit-content;
+  height: auto;
+}
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.dashboardTitle {
+  font-size: 1.8rem;
+  font-weight: 400; /* Geändert von 600 zu 400, um mit dem Dashboard-Style übereinzustimmen */
+  color: #333; /* Geändert von #18191C zu #333 */
+  margin: 0;
+}
+
+.headerIcons {
+  display: flex;
+  gap: 1rem; /* Von 0.75rem zu 1rem geändert */
+}
+
+.iconButton {
+  background-color: #dc2626; /* Rot statt Lila */
+  border: none;
+  color: white;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.iconButton:hover {
+  background-color: #b91c1c; /* Dunkleres Rot statt Lila */
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  color: white;
+}
+
+/* Tab Navigation Styles - Hinzugefügt aus DashboardRoute.module.css */
+.tabNavigation {
+    display: flex;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tabButton {
+    background: none;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #4A3F3F;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+.tabButton:hover {
+    color: #4A3F3F;
+    background-color: rgba(74, 63, 63, 0.1);
+}
+
+.tabButton.activeTab {
+    color: #4A3F3F;
+    font-weight: 600;
+    border-bottom: 2px solid #4A3F3F;
+}
+
+.dashboardContent {
+  padding: 0.5rem 0;
+  flex: 1;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: fit-content;
+}
+
+/* Behalte den Rest des Codes bei, aber ändere die Farbe der formCard */
+.formCard {
+  background-color: #5c6070; /* Keine Änderung nötig, bereits in beiden Styles konsistent */
+  border-radius: 15px;
+  padding: 1rem;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Verbesserte Sichtbarkeit für kleine Bildschirme */
+@media (max-width: 768px) {
+  .barColumn {
+    min-width: 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .diagramCard {
+    height: 200px;
+  }
+}

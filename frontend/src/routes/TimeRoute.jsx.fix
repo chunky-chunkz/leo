@@ -1,0 +1,98 @@
+export async function action({ request }) {
+    const session = getSession()
+    if (!session?.token) {
+        return redirect("/login")
+    }
+    
+    // Handle DELETE requests
+    if (request.method === 'DELETE') {
+        const formData = await request.formData()
+        const timeEntryId = formData.get('timeEntryId')
+        
+        try {
+            const response = await fetch(`http://localhost:8080/times/${timeEntryId}`, {
+                method: 'DELETE',
+                headers: {
+                    "Authorization": `Bearer ${session.token}`
+                }
+            })
+
+            if (!response.ok) {
+                return { _error: "Zeit-Eintrag konnte nicht gelöscht werden" }
+            }
+
+            return redirect("/time")
+        } catch (error) {
+            console.error('Error deleting time entry:', error)
+            return { _error: "Zeit-Eintrag konnte nicht gelöscht werden" }
+        }
+    }
+    
+    // Handle POST/PUT requests
+    const formData = await request.formData()
+    const timeEntry = Object.fromEntries(formData)
+
+    // Convert checkbox values to boolean
+    timeEntry.isAbsence = timeEntry.isAbsence === 'true'
+    
+    // Validate form data
+    const { errors, isValid } = validateTime(timeEntry)
+    if (!isValid) {
+        return errors
+    }
+    
+    // Add student ID to the request
+    if (!session.user.studentId) {
+        return { _error: "Keine Studenten-ID gefunden" }
+    }
+    timeEntry.studentId = session.user.studentId
+    
+    // Handle absence entry separately
+    if (timeEntry.isAbsence) {
+        try {
+            // Calculate absence minutes directly using the value stored in the form
+            // If absenceMinutes is not set, calculate it based on the unit
+            const absenceMinutes = timeEntry.absenceMinutes ? 
+                Number(timeEntry.absenceMinutes) : 
+                timeEntry.absenceUnit === 'days' 
+                    ? Number(timeEntry.absenceDuration) * 8 * 60 
+                    : Number(timeEntry.absenceHours) * 60;
+            
+            const absenceData = {
+                studentId: timeEntry.studentId,
+                date: timeEntry.date,
+                absenceType: timeEntry.absenceType,
+                // Convert minutes back to hours for the API
+                durationHours: absenceMinutes / 60
+            }
+            
+            const response = await fetch('http://localhost:8080/times/absence', {
+                method: 'POST', // Always use POST for absences as the backend handles both create and update
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${session.token}`
+                },
+                body: JSON.stringify(absenceData)
+            })
+
+            if (!response.ok) {
+                let errorMessage = "Abwesenheit konnte nicht gespeichert werden"
+                try {
+                    const errorData = await response.json()
+                    if (errorData.date) {
+                        return { date: errorData.date }
+                    }
+                    console.error('Server error response:', errorData)
+                    errorMessage = errorData.message || errorMessage
+                } catch (e) {
+                    console.error('Error parsing server response:', e)
+                }
+                return { _error: errorMessage }
+            }
+
+            return redirect("/time")
+        } catch (error) {
+            console.error('Error saving absence entry:', error)
+            return { _error: "Abwesenheit konnte nicht gespeichert werden" }
+        }
+    }

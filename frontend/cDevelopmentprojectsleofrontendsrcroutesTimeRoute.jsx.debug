@@ -1,0 +1,6 @@
+// Füge diese Zeilen nach Zeile 230 in der TimeRoute.jsx-Datei ein:
+        console.log('DELETE Request:', request.method);
+        const formData = await request.formData();
+        const timeEntryId = formData.get('timeEntryId');
+        console.log('Trying to delete timeEntryId:', timeEntryId);
+        

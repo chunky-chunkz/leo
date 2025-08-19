@@ -1,0 +1,195 @@
+.userOverview {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 100%;
+}
+
+.userSection {
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.userSection h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #18191C;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.userTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #000000; /* Added explicit black color for table text */
+}
+
+.userTable thead {
+    background-color: #18191C;
+    color: white;
+}
+
+.userTable th, .userTable td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+}
+
+.userTable th {
+    font-weight: 600;
+}
+
+.userTable tbody tr:nth-child(even) {
+    background-color: #f8f8f8;
+    color: #000000; /* Ensure text stays black in alternating rows */
+}
+
+.userTable tbody tr:hover {
+    background-color: #f0f0f0;
+    color: #000000; /* Ensure text stays black on hover */
+}
+
+.loading, .error, .noUsers {
+    padding: 1rem;
+    text-align: center;
+}
+
+.loading {
+    color: #666;
+}
+
+.errorContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: #FFEEEE;
+    border: 1px solid #FFCCCC;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.error {
+    color: #FF0000;
+    text-align: center;
+    font-weight: 500;
+}
+
+.retryButton {
+    background-color: #18191C;
+    color: #FF0000;
+    border: 2px solid #FF0000;
+    border-radius: 25px;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.retryButton:hover {
+    background-color: #2A2B2E;
+    transform: translateY(-2px);
+}
+
+/* Löschen Button Styles */
+.deleteButton {
+    background-color: transparent;
+    color: #e74c3c;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.deleteButton:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* Bestätigungsdialog Styles */
+.confirmDialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.confirmContent {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.confirmContent h4 {
+    margin-top: 0;
+    color: #e74c3c;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.confirmButtons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.confirmButton {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.cancelButton {
+    background-color: #f8f9fa;
+    color: #343a40;
+    border: 1px solid #dee2e6;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.successMessage {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid #c3e6cb;
+}
+
+@media (max-width: 768px) {
+    .userTable {
+        font-size: 0.9rem;
+    }
+    
+    .userTable th, .userTable td {
+        padding: 0.5rem;
+    }
+}

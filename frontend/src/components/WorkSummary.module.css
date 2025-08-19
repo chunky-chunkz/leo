@@ -1,0 +1,27 @@
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.stat {
+    background-color: #f0f9ff;
+    padding: 1rem;
+    border-radius: 0.375rem;
+    text-align: center;
+    border: 1px solid #bae6fd;
+}
+
+.stat h3 {
+    color: #0369a1;
+    font-size: 0.875rem;
+    margin: 0 0 0.5rem 0;
+}
+
+.stat p {
+    color: #0c4a6e;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+}

@@ -1,0 +1,140 @@
+.container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  @media (max-width: 768px) {
+    .container {
+      padding: 16px;
+    }
+  }
+  
+  .container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.title {
+    text-align: center;
+    color: #0369a1;
+    margin-bottom: 2rem;
+}
+
+.profileCard {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    width: 800px;
+    max-width: 90%;
+}
+
+.profileSection {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.profileSection:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.profileSection h3 {
+    color: #2d3748;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.infoRow {
+    display: flex;
+    align-items: center;
+}
+
+.label {
+    min-width: 120px;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+/* Neue Styles für die Werte */
+.infoRow span:last-child {
+    color: #1a202c;  /* Dunklere Textfarbe für bessere Lesbarkeit */
+    font-weight: 400;
+}
+
+.actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* Button-Styles in der Profilübersicht */
+.actions button,
+.actions a > button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 2px solid #000000; /* Schwarzer Rahmen für alle Buttons */
+    color: #000000; /* Schwarzer Text für alle Buttons */
+    background-color: #ffffff; /* Weißer Hintergrund */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Leichter Schatten für bessere Sichtbarkeit */
+}
+
+/* Profil bearbeiten Button */
+.actions button[secondary] {
+    background-color: #ffffff;
+    border: 2px solid #000000;
+}
+
+.actions button[secondary]:hover {
+    background-color: #f0f0f0;
+}
+
+/* Abmelden Button */
+.actions button:not([secondary]) {
+    background-color: #ffffff;
+    border: 2px solid #000000;
+}
+
+.actions button:not([secondary]):hover {
+    background-color: #f0f0f0;
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+
+    .profileCard {
+        padding: 1rem;
+    }
+
+    .infoRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .label {
+        min-width: auto;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}

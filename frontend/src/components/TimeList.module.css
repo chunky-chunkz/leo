@@ -1,0 +1,106 @@
+.container {
+    margin: 2rem 0;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 0.375rem;
+}
+
+.table th,
+.table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.table th {
+    background-color: #f0f9ff;
+    color: #1e40af;
+    font-weight: 600;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table tr:hover td {
+    background-color: #f1f5f9;
+}
+
+.table .absenceRow {
+    background-color: #f8fafc;
+}
+
+.absenceTime {
+    color: #1f2937;
+    font-style: italic;
+}
+
+.empty {
+    text-align: center;
+    padding: 2rem;
+    color: #64748b;
+    background: #f8fafc;
+    border-radius: 0.375rem;
+    border: 1px dashed #cbd5e1;
+}
+
+.timeList {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 25px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.timeEntry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timeEntry:last-child {
+  border-bottom: none;
+}
+
+.date {
+  color: white;
+  font-weight: 500;
+}
+
+.hours {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actionButton {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.actionButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,3 @@
+DROP DATABASE IF EXISTS backend_leo;
+
+CREATE DATABASE IF NOT EXISTS backend_leo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

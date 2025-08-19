@@ -1,0 +1,184 @@
+/* Import this file into LoginForm.jsx: import './LoginForm.css'; */
+
+/* Apply this to your global CSS (e.g., App.css or index.css) for page background */
+/*
+body {
+  background-color: #F8F3ED; /* Light beige/off-white from image's right side */
+  /*font-family: 'Arial Black', Gadget, sans-serif; /* Base font for consistency */
+/* }
+*/
+
+/* Overall container for the login form area */
+.loginForm {
+  background-color: #FF0000; /* Changed to red background */
+  border-radius: 25px;       /* Rounded corners */
+  padding: 40px;
+  width: 380px;              /* Fixed width */
+  max-width: 90%;            /* Responsive safeguard */
+  margin: 0 auto;         /* Center form on page */
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* Center children horizontally */
+  /* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Optional subtle shadow */
+}
+
+/* "LOGIN" title */
+.loginForm h2 {
+  color: #000000;             /* Changed to black for better readability on red background */
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 2rem 0;
+  letter-spacing: 0.2em;
+}
+
+/* Wrapper for each input field */
+.inputGroup {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Styling for the actual <input> element (rendered by your Input component) */
+.inputGroup input {
+  background-color: #FFFFFF; /* White background */
+  border: 1px solid #18191C; /* Dark border */
+  border-radius: 25px;       /* Pill shape */
+  color: #18191C;            /* Dark text color for user input */
+  font-size: 0.9rem;
+  padding: 1rem 1.5rem;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Styling for placeholder text inside input fields */
+.inputGroup input::placeholder { /* Standard */
+  color: #666666;
+  font-weight: 500;
+}
+.inputGroup input::-webkit-input-placeholder { /* WebKit, Blink, Edge */
+  color: #666666;
+}
+.inputGroup input::-moz-placeholder { /* Firefox 19+ */
+  color: #666666;
+}
+.inputGroup input:-ms-input-placeholder { /* Internet Explorer 10-11 */
+  color: #666666 !important;
+}
+.inputGroup input::-ms-input-placeholder { /* Microsoft Edge */
+  color: #666666;
+}
+
+/* Wrapper for the button */
+.button-wrapper {
+  width: 100%;
+  margin-top: 5px; /* Space above button */
+}
+
+/* Styling for the custom <Button> component with .continue-button class,
+   or any button[type="submit"] rendered by your Button component.
+*/
+.continueButton,
+.button-wrapper button[type="submit"] {
+  background-color: #18191C;
+  color: #FFFFFF; /* Changed to white for better contrast on dark button */
+  border: 2px solid #FFFFFF; /* Changed to white border for better visibility */
+  border-radius: 25px;
+  padding: 1rem 2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+  display: block; /* Ensure it takes full width */
+  -webkit-appearance: none; /* Remove default OS styling */
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.continueButton:hover,
+.button-wrapper button[type="submit"]:hover {
+  background-color: #2A2B2E; /* Slightly lighter dark gray on hover */
+}
+
+/* Register link section styles */
+.registerLink {
+  margin-top: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.registerLink span {
+  color: #000000; /* Changed to black for better readability on red background */
+  font-size: 0.9rem;
+}
+
+/* Styling for the register button/link */
+.registerButton {
+  display: inline-block;
+  background-color: #18191C;
+  color: #FFFFFF; /* Changed to white for better contrast */
+  border: 2px solid #FFFFFF; /* Changed to white border */
+  border-radius: 25px;
+  padding: 0.75rem 2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.registerButton:hover {
+  background-color: #2A2B2E;
+}
+
+/* Styling for error messages (from Input component or general form errors) */
+.error {
+  color: #000000; /* Changed to black for better readability on red background */
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-weight: bold; /* Added bold to ensure errors stand out */
+}
+
+/* New styles based on code block suggestion */
+.form {
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 2rem;
+  border-radius: 25px;
+  max-width: 400px;
+  width: 100%;
+  margin: 2rem auto;
+}
+
+.title {
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+}
+
+.error {
+  color: #fecaca;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.buttonContainer {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
